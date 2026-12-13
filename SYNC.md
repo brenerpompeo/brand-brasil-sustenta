@@ -1,47 +1,32 @@
-# Sincronização de Marca → Produto
+# Sincronização Brand → Produto
 
-> Resposta a: "ao atualizarmos a marca, como as mudanças propagam para o site e web app do Brasil Sustenta?"
+## Contrato
 
-## Fonte única da verdade
+`src/data/tokens.json` é a fonte única de tokens v3. O build gera CSS, JSON,
+TypeScript e o manifesto consumido por site, CMS e app. O produto não busca
+estilos em tempo de execução.
 
-```
-src/data/tokens.json   ← VOCÊ EDITA AQUI (cor, tipografia, radius)
-        │  node scripts/build-tokens.mjs
-        ├─► src/generated/tokens.css        → o brand guide (este repo)
-        └─► dist-tokens/brand-tokens.css     → artefato para o produto
-            dist-tokens/tokens.flat.json     → Figma Tokens / outros
-```
+## Fluxo aprovado
 
-**Editar token = editar `tokens.json` e nada mais.** O `prebuild`/`predev` regenera o CSS automaticamente.
+1. Uma pessoa administradora cria um rascunho no painel de marca.
+2. O rascunho passa por contraste, schema, copy e snapshot responsivo.
+3. A integração abre um Pull Request neste repositório.
+4. A revisão humana aprova e faz merge.
+5. O workflow gera artefatos versionados e abre PRs nos consumidores.
+6. Cada consumidor executa typecheck, lint, testes, acessibilidade e build.
+7. O deploy só ocorre depois da aprovação do PR do consumidor.
 
-## Como propaga para o produto (3 estratégias)
+O workflow nunca faz auto-merge e nunca publica CSS diretamente em produção.
 
-### 1. Manual local (já funciona hoje)
-```bash
-npm run tokens:build
-cp dist-tokens/brand-tokens.css "../brasil-sustenta/apps/web/src/brand-tokens.generated.css"
-```
-Depois, no produto, importar uma vez em `index.css`:
-```css
-@import "./brand-tokens.generated.css";
-```
-As primitivas (--color-leaf, --font-impact…) passam a vir da marca; os mapeamentos semânticos do produto continuam.
+## Segurança
 
-### 2. Automático via PR (escalável — recomendado)
-`.github/workflows/sync-tokens.yml` dispara quando `tokens.json` muda no `main`:
-- gera o CSS
-- abre PR no `brasil-sustenta` com o `brand-tokens.generated.css` atualizado
-- humano revisa e mergeia (gate 🟡 da governança)
+- usar GitHub App ou token de menor privilégio;
+- armazenar credenciais somente nos secrets da Vercel/GitHub;
+- validar assinatura de webhooks;
+- registrar autor, revisor, versão e rollback;
+- impedir alterações em repositórios fora da allowlist.
 
-**Requer:** secret `PRODUCT_REPO_TOKEN` (PAT escopo `repo`) nas settings deste repo, e ajustar `PRODUCT_REPO` no workflow para o remote real do produto.
+## Compatibilidade
 
-### 3. Pacote npm compartilhado (futuro, multi-app)
-Publicar `@brasil-sustenta/tokens` → site, web app, mobile e SDK consomem a mesma versão. Vale quando houver 3+ superfícies.
-
-## Direção do canon
-
-| Hoje | Recomendado |
-|------|-------------|
-| `index.css` do produto é canônico; este repo espelha | `tokens.json` (este repo) vira canônico; produto consome via PR |
-
-Migrar para o modelo recomendado = uma edição no `index.css` do produto (importar o gerado) + ativar o workflow. Gate 🟡 — co-aprovação do Brand Owner.
+Aliases `--color-*` existem apenas para migração de superfícies legadas. Todo
+componente novo deve usar `--ed-*` e os papéis definidos em `founder/brand.md`.

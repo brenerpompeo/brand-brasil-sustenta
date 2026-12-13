@@ -1,19 +1,18 @@
 # Brand Brasil Sustenta
 
-> Sistema de marca **vivo** do Brasil Sustenta — não é PDF, é um guia que renderiza dos mesmos design tokens que o produto usa.
+> Sistema de marca **vivo** do Brasil Sustenta — não é PDF, é um guia que renderiza dos mesmos tokens editoriais v3 que o produto usa.
 
-**Direção:** Editorial High-End Pátria (Studio Namma / Saint Nerona) · **Versão:** 6.0
+**Direção:** Editorial contemporânea, mobile-first e acessível · **Versão:** 3.0.0
 
 ## O que é
 
 Guia de marca navegável (Camada 5 do Brand CMS) cobrindo:
-- **Fundação** — propósito, posicionamento, território, arquitetura de marca
-- **Logo** — construção, versões, usos proibidos
-- **Cores** — paleta semântica por persona, copy-to-clipboard de HEX e `var()`
-- **Tipografia** — escala Antonio / Outfit / Geist Mono
-- **Componentes** — ODS badges, botões, Fit Score Card (vivos, não screenshots)
-- **Voz** — glossário sempre/nunca, frase de compra
-- **Governança** — níveis de flexibilidade, fonte da verdade
+- **Fundação** — propósito, posicionamento e arquitetura editorial vigente
+- **Cores** — Papel, Tinta, Verde, Amarelo e Azul com papéis semânticos
+- **Tipografia** — Outfit, Antonio, Geist Mono e Yellowtail nos papéis aprovados
+- **Componentes** — header, Bento, vidro, ações, estados e temas
+- **Voz** — linguagem editorial clara, responsável e verificável
+- **Governança** — draft, validação, aprovação, PR e rollback
 
 ## Fonte da verdade (zero drift)
 
@@ -28,7 +27,7 @@ Estratégia, voz e governança completas vivem no **Brand CMS (Obsidian)**:
 
 ## Stack
 
-React 19 · TypeScript · Vite · Tailwind v4 — self-owned, zero SaaS (substitui Zeroheight/Frontify).
+React 19 · TypeScript · Vite · Tailwind v4 — self-owned, zero SaaS.
 
 ## Dev
 
@@ -45,4 +44,4 @@ Estático — Vercel, GitHub Pages ou qualquer host. `base: "./"` já configurad
 
 ---
 
-🤖 Gerado com [Claude Code](https://claude.com/claude-code)
+Toda alteração de token ou componente deve passar pelo fluxo de revisão humana descrito em SYNC.md.
