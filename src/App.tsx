@@ -50,7 +50,7 @@ function App() {
           </div>
         </section>
         <section id="componentes" className="brand-section" aria-labelledby="componentes-title">
-          <h2 id="componentes-title">Componentes vivos</h2>
+          <h2 id="componentes-title">Referências de componentes</h2>
           <div className="component-grid">
             {components.map(([title, description]) => (
               <article className="component-card" key={title}>
@@ -63,9 +63,10 @@ function App() {
         <section id="governanca" className="brand-section" aria-labelledby="governanca-title">
           <h2 id="governanca-title">Como uma mudança chega ao produto</h2>
           <p>
-            Uma alteração nasce como rascunho no painel administrativo, passa por
-            validação de contraste, responsividade, acessibilidade e copy, abre um
-            Pull Request e só chega ao site, CMS e app depois de aprovação humana.
+            As alterações deste guia são propostas em Pull Requests e passam por
+            revisão humana antes da publicação. Os artefatos de tokens permitem
+            sincronizar o site por um novo Pull Request. O painel de aprovação no
+            CMS e a integração com o app ainda estão planejados.
           </p>
         </section>
       </main>
