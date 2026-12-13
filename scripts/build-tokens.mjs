@@ -122,6 +122,23 @@ if (tokens.motion?.tokens && Array.isArray(tokens.motion.tokens)) {
 }
 
 lines.push(`}`);
+lines.push(``);
+lines.push(`/* Compatibilidade de migração: consumidores legados apontam para a v3. */`);
+lines.push(`:root {`);
+lines.push(`  --color-paper: var(--ed-paper);`);
+lines.push(`  --color-paper-2: var(--ed-surface);`);
+lines.push(`  --color-paper-3: var(--ed-paper-deep);`);
+lines.push(`  --color-ink: var(--ed-ink);`);
+lines.push(`  --color-ink-2: var(--ed-muted, #66665F);`);
+lines.push(`  --color-ink-3: var(--ed-muted, #66665F);`);
+lines.push(`  --color-leaf: var(--ed-green);`);
+lines.push(`  --color-atlantic: var(--ed-blue);`);
+lines.push(`  --color-sun: var(--ed-yellow);`);
+lines.push(`  --color-border: var(--ed-line);`);
+lines.push(`  --color-border-strong: var(--ed-ink);`);
+lines.push(`  --radius-pill: var(--ed-raio-pill);`);
+lines.push(`  --radius-lg: var(--ed-raio-3);`);
+lines.push(`}`);
 const css = lines.join("\n") + "\n";
 
 // 2. SALVAR ARQUIVOS CSS
