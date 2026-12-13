@@ -14,6 +14,8 @@ on:
 jobs:
   build-and-sync:
     runs-on: ubuntu-latest
+    env:
+      PRODUCT_REPO_TOKEN: ${{ secrets.PRODUCT_REPO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +25,7 @@ jobs:
         run: node scripts/build-tokens.mjs
 
       - name: Abrir PR no produto (se token configurado)
-        if: ${{ secrets.PRODUCT_REPO_TOKEN != '' }}
+        if: ${{ env.PRODUCT_REPO_TOKEN != '' }}
         env:
           GH_TOKEN: ${{ secrets.PRODUCT_REPO_TOKEN }}
           PRODUCT_REPO: brenerpompeo/brasil-sustenta   # ajustar p/ o remote real
